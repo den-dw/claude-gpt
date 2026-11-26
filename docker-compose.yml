@@ -1,0 +1,25 @@
+services:
+  litellm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: litellm-claude-code:local
+    container_name: litellm-claude-code
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml", "--port", "4000", "--num_workers", "1"]
+    env_file:
+      - ./secrets/proxy.env
+    environment:
+      CHATGPT_TOKEN_DIR: /tokens/chatgpt
+      CHATGPT_AUTH_FILE: auth.json
+    ports:
+      # Never expose this proxy on LAN/WAN: it accepts a root gateway key.
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./config/config.yaml:/app/config.yaml:ro
+      # Must remain writable: LiteLLM refreshes the OAuth token in place.
+      - ./secrets/chatgpt:/tokens/chatgpt
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

@@ -1,0 +1,49 @@
+# Maps the Anthropic model names requested by Claude Code to ChatGPT-subscription models.
+# Standard-plan profile: do not reference Sol, Astra, Pro, or retired GPT-5.x Codex IDs.
+# LiteLLM's current subscription-provider docs list GPT-6.1 Terra and GPT-6 Luna
+# as the compatible non-Sol routes; access still depends on the signed-in account.
+model_list:
+  - model_name: claude-sonnet-4-5
+    model_info:
+      mode: responses
+    litellm_params:
+      model: chatgpt/gpt-6.1-terra
+      supports_system_message: false
+
+  # A standard plan has no Sol/Astra tier, so use the same accessible model
+  # instead of pretending that an Opus-tier route exists.
+  - model_name: claude-opus-4-5
+    model_info:
+      mode: responses
+    litellm_params:
+      model: chatgpt/gpt-6.1-terra
+      supports_system_message: false
+
+  - model_name: claude-haiku-4-5
+    model_info:
+      mode: responses
+    litellm_params:
+      model: chatgpt/gpt-6-luna
+      supports_system_message: false
+
+# Aliases retained for Claude Code installations still requesting these names.
+  - model_name: claude-sonnet-4-6
+    model_info:
+      mode: responses
+    litellm_params:
+      model: chatgpt/gpt-6.1-terra
+      supports_system_message: false
+
+  - model_name: claude-opus-4-6
+    model_info:
+      mode: responses
+    litellm_params:
+      model: chatgpt/gpt-6.1-terra
+      supports_system_message: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
+litellm_settings:
+  # Claude-specific request fields unsupported by the ChatGPT route are removed.
+  drop_params: true
